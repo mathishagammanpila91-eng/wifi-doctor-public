@@ -1,4 +1,22 @@
-# Wi-Fi Doctor — Android test build 1.1
+<div align="center">
+
+<img src="docs/branding/wifi-doctor-banner.svg" alt="Wi-Fi Doctor" width="880"/>
+
+<i>Understand your Wi-Fi. Find the weak spots. Take control of your home network.</i>
+
+[![Android](https://img.shields.io/badge/Android-API%2030%2B-1489C8?logo=android&logoColor=white)](https://developer.android.com/about/versions/11)
+[![Build](https://github.com/mathishagammanpila91-eng/wifi-doctor-public/actions/workflows/android-build.yml/badge.svg)](https://github.com/mathishagammanpila91-eng/wifi-doctor-public/actions)
+[![Version](https://img.shields.io/badge/version-1.1%20test-167FC1)](https://github.com/mathishagammanpila91-eng/wifi-doctor-public/actions/runs/53174711448)
+[![MIT](https://img.shields.io/badge/license-MIT-319D74)](LICENSES/MIT.txt)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-319D74)](LICENSES/Apache-2.0.txt)
+[![Local first](https://img.shields.io/badge/privacy-local--first-577F99)](#limitations-deliberately-honest)
+
+[Download test APK](https://github.com/mathishagammanpila91-eng/wifi-doctor-public/actions/runs/53174711448) · [Getting started](#start-here) · [Verification](#verification) · [Licenses](#license)
+
+</div>
+
+---
+
 Native Android app (API 30+, target API 36), signed for testing. Install on a personal S26 Ultra using normal Android installation prompts. The owner should verify the app permissions and keep Play Protect enabled. No phone/emulator was attached, so UI, biometrics, network measurement and Huawei router access are not physically verified.
 
 ## Start here

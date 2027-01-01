@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="title desc">
+<title id="title">Wi-Fi Doctor</title>
+<desc id="desc">The Wi-Fi Doctor app icon and wordmark on a soft blue-white backdrop.</desc>
+<defs>
+  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#edf6fc"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1489c8"/><stop offset="1" stop-color="#6ccdf0"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="958" height="238" rx="24" fill="url(#background)" stroke="#d5e6f3" stroke-width="2"/>
+<path d="M25 210H935" stroke="#d8eaf5" stroke-width="1"/>
+<rect x="25" y="210" width="246" height="5" rx="2.5" fill="url(#accent)"/>
+<g transform="translate(69 40) scale(1.72)">
+  <path fill="#158BCE" d="M20,4 L76,4 Q92,4 92,20 L92,76 Q92,92 76,92 L20,92 Q4,92 4,76 L4,20 Q4,4 20,4"/>
+  <path stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" d="M20,35 Q48,10 76,35 M30,46 Q48,30 66,46 M40,57 Q48,50 56,57"/>
+  <path fill="#FFFFFF" d="M48,64 A5,5 0,1 1,47.9 64"/>
+</g>
+<text x="275" y="119" fill="#163345" font-family="Segoe UI,Arial,sans-serif" font-size="76" font-weight="700" letter-spacing="-2">Wi-Fi <tspan fill="#1489c8">Doctor</tspan></text>
+<text x="280" y="160" font-family="Segoe UI,Arial,sans-serif" fill="#657e91" font-size="23" font-weight="400" letter-spacing="0.4">YOUR NETWORK. UNDERSTOOD.</text>
+<circle cx="895" cy="41" r="4" fill="#8cd0ea"/><circle cx="910" cy="41" r="4" fill="#bbcfe1"/><circle cx="925" cy="41" r="4" fill="#d6e4f0"/>
+</svg>
