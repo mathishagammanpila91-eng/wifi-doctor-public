@@ -1,0 +1,14 @@
+package com.vector.wifidoctor;
+import java.util.*;
+public final class Core {
+ public static int channel(int f){if(f==2484)return 14;if(f>=2412&&f<=2472)return(f-2407)/5;if(f>=5000&&f<5925)return(f-5000)/5;if(f==5935)return 2;if(f>=5955&&f<=7115)return(f-5950)/5;return -1;}
+ public static String signal(int r){return r>=0||r<=-127?"Unavailable":r>=-50?"Excellent":r>=-60?"Good":r>=-70?"Fair":"Weak";}
+ public static double mbps(long bytes,long ms){return bytes>0&&ms>0?bytes*8.0/ms/1000.0:Double.NaN;}
+ public static double jitter(long[] a){if(a.length<2)return Double.NaN;double s=0;for(int i=1;i<a.length;i++)s+=Math.abs(a[i]-a[i-1]);return s/(a.length-1);}
+ public static double ratio(double speed,double plan){return Double.isFinite(speed)&&plan>0?speed/plan*100:Double.NaN;}
+ public static int health(int r,double down,double ping,double failure,double plan){if(!Double.isFinite(down)||!Double.isFinite(ping)||!Double.isFinite(failure))return -1;double signal=r<0&&r>-127?Math.max(0,Math.min(100,(r+90)*2.5)):65;double speed=plan>0?Math.min(100,100*down/plan):Math.min(100,down*2);return (int)Math.round(Math.max(0,Math.min(100,signal*.25+speed*.4+Math.max(0,100-ping*.6)*.2+Math.max(0,100-failure)*.15)));}
+ public static boolean privateIPv4(String s){if(s==null||!s.matches("[0-9]{1,3}(\\.[0-9]{1,3}){3}"))return false;String[] p=s.split("\\.");int[] a=new int[4];for(int i=0;i<4;i++){a[i]=Integer.parseInt(p[i]);if(a[i]>255)return false;}return a[0]==10||a[0]==192&&a[1]==168||a[0]==172&&a[1]>=16&&a[1]<=31;}
+ public static int clampMb(int mb){return Math.max(2,Math.min(64,mb));}
+ public static String grade(double down,double latency,double fail,String type){if(!Double.isFinite(down)||!Double.isFinite(latency)||!Double.isFinite(fail))return "Not measured";if(fail>10)return "Unreliable";return switch(type){case "4K"->down>=25?"Suitable":"Limited";case "Gaming"->down>=5&&latency<=70?"Suitable":"Limited";default->down>=5&&latency<=200?"Suitable":"Limited";};}
+ public static String explain(int r,double down,double latency,double fail,double plan,boolean gateway){if(!Double.isFinite(down))return "No completed speed sample. Check connection and run a test.";if(r< -70&&r> -127)return "Weak Wi-Fi signal is a likely contributor. Test beside your router and compare; consider a wired or well-placed mesh node.";if(fail>20)return "Several HTTPS probes failed. This may indicate instability or a test-server issue; repeat close to the router.";if(plan>0&&down<plan*.5&&r>=-60&&r<0)return "Strong Wi-Fi but below half of your package. Compare near the router, at another time, or using Ethernet before blaming the provider.";if(latency>180)return "High application response time. Compare unloaded and loaded latency, and try another time.";return "This sample looks reasonable. Compare rooms and repeat during busy hours for a more reliable diagnosis.";}
+}

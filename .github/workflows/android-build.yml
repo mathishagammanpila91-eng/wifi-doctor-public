@@ -1,0 +1,50 @@
+name: Build Android test APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'res/**'
+      - 'tests/**'
+      - 'AndroidManifest.xml'
+      - 'build.sh'
+      - 'LICENSE'
+      - 'LICENSES/**'
+      - '.github/workflows/android-build.yml'
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install pinned Android SDK archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="$RUNNER_TEMP/android-sdk"
+          mkdir -p "$SDK/platforms" "$SDK/build-tools"
+          curl -fLsS --retry 2 https://dl.google.com/android/repository/platform-36_r02.zip -o "$RUNNER_TEMP/platform-36.zip"
+          echo "2c1a80dd4d9f7d0e6dd336ec603d9b5c55a6f576  $RUNNER_TEMP/platform-36.zip" | sha1sum -c
+          curl -fLsS --retry 2 https://dl.google.com/android/repository/build-tools_r36_linux.zip -o "$RUNNER_TEMP/build-tools-36.zip"
+          echo "b0b6376977657e8ad9b969bacf4093601da2c6fb  $RUNNER_TEMP/build-tools-36.zip" | sha1sum -c
+          unzip -qo "$RUNNER_TEMP/platform-36.zip" -d "$SDK/platforms"
+          unzip -qo "$RUNNER_TEMP/build-tools-36.zip" -d "$SDK/build-tools"
+          test -f "$SDK/platforms/android-36/android.jar"
+          test -x "$SDK/build-tools/android-16/aapt2"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_BUILD_TOOLS=$SDK/build-tools/android-16" >> "$GITHUB_ENV"
+      - name: Build and verify (ephemeral test key)
+        shell: bash
+        run: |
+          export SIGNING_KEYSTORE="$RUNNER_TEMP/wifi-doctor-ci-test-signing.p12"
+          bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WiFiDoctor-test-APK
+          path: WiFiDoctor.apk
