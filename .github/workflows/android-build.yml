@@ -7,6 +7,7 @@ on:
       - 'src/**'
       - 'res/**'
       - 'tests/**'
+      - 'tools/**'
       - 'AndroidManifest.xml'
       - 'build.sh'
       - 'LICENSE'
