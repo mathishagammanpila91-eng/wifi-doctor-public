@@ -83,11 +83,11 @@ final class FloorPlanScreen {
   void rect(Canvas c,float x1,float y1,float x2,float y2,String label,boolean preview){
    RectF r=new RectF(Math.min(x1,x2),Math.min(y1,y2),Math.max(x1,x2),Math.max(y1,y2));
    p.setColor(0x18355C7D);p.setStyle(Paint.Style.FILL);c.drawRect(r,p);
-   p.setColor(preview?MainActivity.BLUE:0xff63788e);p.setStrokeWidth(a.dp(2));p.setStyle(Paint.Style.STROKE);c.drawRect(r,p);p.setStyle(Paint.Style.FILL);p.setTextAlign(Paint.Align.LEFT);p.setTextSize(a.dp(11));c.save();c.clipRect(r);c.drawText(label,r.left+a.dp(4),r.top+a.dp(14),p);c.restore();
+   p.setColor(preview?MainActivity.BLUE:0xff466763);p.setStrokeWidth(a.dp(2));p.setStyle(Paint.Style.STROKE);c.drawRect(r,p);p.setStyle(Paint.Style.FILL);p.setTextAlign(Paint.Align.LEFT);p.setTextSize(a.dp(11));c.save();c.clipRect(r);c.drawText(label,r.left+a.dp(4),r.top+a.dp(14),p);c.restore();
   }
   protected void onDraw(Canvas c){
    float w=getWidth(),h=getHeight();if(w<=0||h<=0)return;
-   c.drawColor(0xfff7f9fc);p.setStrokeWidth(1);p.setColor(0xffe4eaf1);
+   c.drawColor(0xfff6f6f6);p.setStrokeWidth(1);p.setColor(0xffe0ebe5);
    for(int x=0;x<w;x+=a.dp(16))c.drawLine(x,0,x,h,p);for(int y=0;y<h;y+=a.dp(16))c.drawLine(0,y,w,y,p);
    JSONArray points=arr(f,"points"),rooms=arr(f,"rooms");
    // Small survey cells: estimate only when supported by at least two local measured points within 18% of the canvas.

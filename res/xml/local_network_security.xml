@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+  <base-config cleartextTrafficPermitted="false"/>
+  <!-- For credential-free, explicitly initiated read-only IGD discovery only.
+       Code additionally requires this to be the active private Wi-Fi gateway. -->
+  <domain-config cleartextTrafficPermitted="true">
+    <domain includeSubdomains="false">192.168.1.1</domain>
+  </domain-config>
+</network-security-config>

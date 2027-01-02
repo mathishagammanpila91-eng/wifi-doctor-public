@@ -9,3 +9,9 @@ local.properties
 .env
 .idea/
 .gradle/
+
+# Private owner material must never be committed.
+WiFiDoctor-signing-recovery.txt
+private-release-backup/
+recovery-verification/
+.build-unsigned.sh

@@ -19,7 +19,7 @@ final class TopologyScreen {
  static class RouterView extends View {
   final MainActivity a;Paint p=new Paint(3);float yaw=.6f,pitch=.35f,lx,ly;final float[][] v={{-1,-.3f,-.65f},{1,-.3f,-.65f},{1,.3f,-.65f},{-1,.3f,-.65f},{-1,-.3f,.65f},{1,-.3f,.65f},{1,.3f,.65f},{-1,.3f,.65f}};
   final int[][] faces={{0,3,2,1},{4,5,6,7},{0,4,7,3},{1,2,6,5},{0,1,5,4},{3,7,6,2}};
-  final int[] colors={0xff9eafc1,0xffe8f0f9,0xffbdccdb,0xffc6d5e5,0xfff0f6fb,0xffabbccd};
+  final int[] colors={0xff83a8a3,0xffe7f0eb,0xffa4c4bd,0xffc0d9d2,0xfff2f7f4,0xff96bab2};
   RouterView(MainActivity a){super(a);this.a=a;setContentDescription("Drag to rotate generic router illustration");}
   float[] rot(float[] u){
    float x=(float)(u[0]*Math.cos(yaw)+u[2]*Math.sin(yaw)),z=(float)(-u[0]*Math.sin(yaw)+u[2]*Math.cos(yaw));
@@ -27,7 +27,7 @@ final class TopologyScreen {
   }
   float[] project(float[] r){float s=Math.min(getWidth()*.31f,getHeight()*.43f)*4/(4-r[2]);return new float[]{getWidth()/2f+r[0]*s,getHeight()/2f+r[1]*s};}
   protected void onDraw(Canvas c){
-   c.drawColor(0xfff0f3f9);
+   c.drawColor(0xfff6f6f6);
    float[][] r=new float[8][],q=new float[8][];for(int i=0;i<8;i++){r[i]=rot(v[i]);q[i]=project(r[i]);}
    Integer[] order={0,1,2,3,4,5};Arrays.sort(order,Comparator.comparingDouble(i->{double z=0;for(int k:faces[i])z+=r[k][2];return z/4;}));
    for(int i:order){Path path=new Path();for(int j=0;j<4;j++){float[] pt=q[faces[i][j]];if(j==0)path.moveTo(pt[0],pt[1]);else path.lineTo(pt[0],pt[1]);}path.close();p.setColor(colors[i]);p.setStyle(Paint.Style.FILL);c.drawPath(path,p);p.setStyle(Paint.Style.STROKE);p.setColor(0xff778ca3);p.setStrokeWidth(a.dp(1));c.drawPath(path,p);p.setStyle(Paint.Style.FILL);}
@@ -46,9 +46,9 @@ final class TopologyScreen {
   final MainActivity a;final List<String> services;Paint p=new Paint(3);
   NetworkView(MainActivity a,List<String> s){super(a);this.a=a;services=s;setContentDescription("Gateway and observed local service topology");}
   protected void onDraw(Canvas c){
-   float w=getWidth(),top=a.dp(8),nodeW=w*.5f,nodeH=a.dp(36);p.setColor(0xff168bcc);c.drawRoundRect(new RectF(w/2-nodeW/2,top,w/2+nodeW/2,top+nodeH),a.dp(12),a.dp(12),p);p.setColor(-1);p.setTextSize(a.dp(12));p.setTextAlign(Paint.Align.CENTER);c.drawText("Wi-Fi gateway",w/2,top+nodeH*.62f,p);
+   float w=getWidth(),top=a.dp(8),nodeW=w*.5f,nodeH=a.dp(36);p.setColor(0xff033236);c.drawRoundRect(new RectF(w/2-nodeW/2,top,w/2+nodeW/2,top+nodeH),a.dp(12),a.dp(12),p);p.setColor(-1);p.setTextSize(a.dp(12));p.setTextAlign(Paint.Align.CENTER);c.drawText("Wi-Fi gateway",w/2,top+nodeH*.62f,p);
    if(services.isEmpty()){p.setColor(MainActivity.MUTED);c.drawText("No service advertisements observed",w/2,top+nodeH+a.dp(26),p);return;}
-   int max=Math.min(services.size(),8);for(int i=0;i<max;i++){float y=top+nodeH+a.dp(16+i*38);p.setColor(0xff9cb2c4);p.setStrokeWidth(a.dp(1));p.setPathEffect(new DashPathEffect(new float[]{6,6},0));c.drawLine(w*.16f,top+nodeH,w*.16f,y+a.dp(15),p);c.drawLine(w*.16f,y+a.dp(15),w*.23f,y+a.dp(15),p);p.setPathEffect(null);p.setColor(0xffe3edf7);c.drawRoundRect(new RectF(w*.23f,y,w*.98f,y+a.dp(30)),a.dp(8),a.dp(8),p);p.setColor(MainActivity.INK);p.setTextAlign(Paint.Align.LEFT);p.setTextSize(a.dp(11));String s=services.get(i);int n=p.breakText(s,true,w*.70f,null);c.drawText(n<s.length()?s.substring(0,Math.max(0,n-1))+"…":s,w*.26f,y+a.dp(19),p);}
+   int max=Math.min(services.size(),8);for(int i=0;i<max;i++){float y=top+nodeH+a.dp(16+i*38);p.setColor(0xff87aaa3);p.setStrokeWidth(a.dp(1));p.setPathEffect(new DashPathEffect(new float[]{6,6},0));c.drawLine(w*.16f,top+nodeH,w*.16f,y+a.dp(15),p);c.drawLine(w*.16f,y+a.dp(15),w*.23f,y+a.dp(15),p);p.setPathEffect(null);p.setColor(0xffe3edf7);c.drawRoundRect(new RectF(w*.23f,y,w*.98f,y+a.dp(30)),a.dp(8),a.dp(8),p);p.setColor(MainActivity.INK);p.setTextAlign(Paint.Align.LEFT);p.setTextSize(a.dp(11));String s=services.get(i);int n=p.breakText(s,true,w*.70f,null);c.drawText(n<s.length()?s.substring(0,Math.max(0,n-1))+"…":s,w*.26f,y+a.dp(19),p);}
    if(services.size()>max){p.setColor(MainActivity.MUTED);p.setTextAlign(Paint.Align.CENTER);c.drawText("+"+(services.size()-max)+" additional advertisements",w/2,top+nodeH+a.dp(25+max*38),p);}
   }
  }
